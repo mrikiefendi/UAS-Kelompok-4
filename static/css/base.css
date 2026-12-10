@@ -1,0 +1,81 @@
+:root {
+  --forest: #0f3d2e;
+  --stripe: #144b39;
+  --cream: #f6f4eb;
+  --grid: #e6e3d6;
+  --sage: #9cc66b;
+  --lime: #b5d982;
+  --olive: #28594b;
+  --ink: #0f3d2e;
+  --red: #b4442f;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+html {
+  scroll-padding-top: 80px;
+  scroll-behavior: smooth;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font:
+    500 15px/1.55 "Plus Jakarta Sans",
+    system-ui,
+    sans-serif;
+}
+h1,
+h2,
+h3 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.02;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--sage);
+  outline-offset: 2px;
+}
+.btn {
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-weight: 700;
+  background: var(--forest);
+  color: var(--cream);
+  transition: transform 0.15s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn.lime {
+  background: var(--sage);
+  color: var(--forest);
+}
+.btn.ghost {
+  background: transparent;
+  border: 2px solid currentColor;
+}
+.btn.sm {
+  padding: 7px 14px;
+  font-size: 13px;
+}
+.btn.red {
+  background: var(--red);
+}
