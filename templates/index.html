@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="view on" id="v-home">
+ <div class="hero">
+  <div>
+   <h1>Temukan kembali barangmu yang <em>tertinggal</em> di kampus.</h1>
+   <p>Lapor, cocokkan, dan klaim barang hilang di UNU Yogyakarta. Barang berharga dijaga petugas posko, bukan dititip sembarang tangan.</p>
+   <div class="cta"><button class="btn lime" onclick="go('lapor')">Lapor sekarang</button><button class="btn ghost" onclick="document.getElementById('katalog').scrollIntoView()">Lihat katalog</button></div>
+  </div>
+  <div class="stack" aria-hidden="true">
+   <div class="c c1"><b>Tumbler hijau</b>Ditemukan di Kantin, 2 jam lalu</div>
+   <div class="c c2"><b>Kunci motor</b>Diamankan di Posko Admin</div>
+   <div class="c c3"><b>Jaket almamater</b>Dikembalikan hari ini</div>
+  </div>
+ </div>
+ <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#F6F4EB" d="M0 60V30Q25 0 50 30T100 30T150 30T200 30T250 30T300 30T350 30T400 30T450 30T500 30T550 30T600 30T650 30T700 30T750 30T800 30T850 30T900 30T950 30T1000 30T1050 30T1100 30T1150 30T1200 30V60Z"/></svg>
+
+ <div class="sec plain" style="text-align:center">
+  <h2>Kenalan dengan Mas Kipas, detektif kampus.</h2>
+  <p>Klik salah satu kartu untuk melihat cara kerjanya.</p>
+  <div class="mascot">
+   <button class="co" data-k="0"><b>Lapor real-time</b><small>Foto dan lokasi, 30 detik</small></button>
+   <button class="co" data-k="1"><b>Smart auto-match</b><small>Hilang dan temuan dicocokkan</small></button>
+   <button class="co" data-k="2"><b>Blind-verification</b><small>Kuis kepemilikan rahasia</small></button>
+   <button class="co" data-k="3"><b>Posko aman admin</b><small>Barang berharga dijaga petugas</small></button>
+   <svg id="owl" viewBox="0 0 200 230" aria-label="Maskot Mas Kipas, burung hantu detektif">
+    <ellipse cx="100" cy="140" rx="70" ry="80" fill="#0F3D2E"/>
+    <ellipse cx="100" cy="165" rx="42" ry="52" fill="#F6F4EB"/>
+    <path d="M62 150q38 22 76 0M66 172q34 20 68 0" stroke="#9CC66B" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="70" cy="105" r="31" fill="#F6F4EB"/><circle cx="130" cy="105" r="31" fill="#F6F4EB"/>
+    <g class="eye"><circle class="pup" cx="72" cy="107" r="14" fill="#0F3D2E"/><circle cx="76" cy="102" r="4" fill="#9CC66B"/></g>
+    <g class="eye"><circle class="pup" cx="128" cy="107" r="14" fill="#0F3D2E"/><circle cx="132" cy="102" r="4" fill="#9CC66B"/></g>
+    <path d="M92 118l8 14 8-14z" fill="#9CC66B"/>
+    <path d="M40 78q60-60 120 0z" fill="#28594B"/><rect x="30" y="76" width="140" height="9" rx="4" fill="#9CC66B"/>
+    <circle cx="168" cy="170" r="18" fill="none" stroke="#9CC66B" stroke-width="7"/><path d="M180 183l16 20" stroke="#9CC66B" stroke-width="8" stroke-linecap="round"/>
+    <path d="M78 214l-6 12M122 214l6 12" stroke="#9CC66B" stroke-width="6" stroke-linecap="round"/>
+   </svg>
+  </div>
+  <div id="demo">Pilih salah satu fitur di atas. Saya akan tunjukkan demonya di sini.</div>
+ </div>
+
+ <div class="sec" id="katalog">
+  <h2>Katalog barang kampus</h2>
+  <div class="zones" id="zones"></div>
+  <div class="bar">
+   <input id="q" placeholder="Cari tumbler, jaket, dompet..." oninput="renderCards()" aria-label="Cari barang">
+   <select id="ft" onchange="renderCards()" aria-label="Filter tipe"><option value="">Semua tipe</option><option value="hilang">Kehilangan</option><option value="temu">Penemuan</option></select>
+   <select id="fs" onchange="renderCards()" aria-label="Filter status"><option value="">Semua status</option><option>Dicari</option><option>Ditemukan</option><option>Dikembalikan</option></select>
+  </div>
+  <div class="grid" id="cards"></div>
+ </div>
+ <footer><h3>LacakU</h3>Kelompok 4, Teknik Informatika UNU Yogyakarta. Prototype interaktif, data hanya tersimpan di halaman ini.</footer>
+</section>
+{% include "lapor.html" %}
+{% include "profil.html" %}
+{% include "admin.html" %}
+{% include "login.html" %}
+{% include "detail.html" %}
+{% endblock %}
