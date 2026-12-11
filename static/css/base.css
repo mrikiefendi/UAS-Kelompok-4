@@ -12,15 +12,18 @@
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
+
 html {
   scroll-padding-top: 80px;
   scroll-behavior: smooth;
 }
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
   background: var(--cream);
@@ -30,6 +33,7 @@ body {
     system-ui,
     sans-serif;
 }
+
 h1,
 h2,
 h3 {
@@ -38,6 +42,7 @@ h3 {
   margin: 0;
   line-height: 1.02;
 }
+
 button,
 input,
 select,
@@ -45,37 +50,62 @@ textarea {
   font: inherit;
   color: inherit;
 }
+
 button {
   cursor: pointer;
   border: 0;
 }
+
 :focus-visible {
   outline: 3px solid var(--sage);
   outline-offset: 2px;
 }
+
 .btn {
   border-radius: 999px;
   padding: 11px 22px;
   font-weight: 700;
   background: var(--forest);
   color: var(--cream);
-  transition: transform 0.15s;
+  transition: transform 200ms;
 }
+
 .btn:hover {
   transform: translateY(-2px);
 }
+
+.btn:active {
+  transform: scale(0.96);
+}
+
 .btn.lime {
   background: var(--sage);
   color: var(--forest);
 }
+
 .btn.ghost {
   background: transparent;
   border: 2px solid currentColor;
 }
+
 .btn.sm {
   padding: 7px 14px;
   font-size: 13px;
 }
+
 .btn.red {
   background: var(--red);
+}
+
+.view {
+  display: none;
+}
+
+.view.on {
+  display: block;
+}
+
+.blur img,
+.blur svg {
+  filter: blur(7px);
 }

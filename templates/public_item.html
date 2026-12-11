@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ item.title }} · LacakU</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, sans-serif;
+        color: #0f3d2e;
+        background: #f6f4eb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      main {
+        width: min(560px, 100%);
+        padding: 24px;
+        border: 2px solid #0f3d2e;
+        border-radius: 28px;
+        background: white;
+      }
+      .brand {
+        margin: 0 0 12px;
+        color: #28594b;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+      h1 {
+        margin: 0 0 18px;
+        font:
+          400 clamp(32px, 8vw, 48px)/1.05 Georgia,
+          serif;
+      }
+      img {
+        display: block;
+        width: 100%;
+        max-height: 65vh;
+        object-fit: contain;
+        border-radius: 18px;
+        background: #f6f4eb;
+      }
+      p {
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="brand">LACAKU · IDENTITAS BARANG</p>
+      <h1>{{ item.title }}</h1>
+      <img src="{{ item.image_data }}" alt="Foto {{ item.title }}" />
+      <p>
+        Foto barang yang terdaftar di LacakU. Jika menemukannya, serahkan ke
+        posko kampus.
+      </p>
+    </main>
+  </body>
+</html>

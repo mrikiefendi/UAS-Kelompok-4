@@ -119,7 +119,8 @@
  <h3 style="font-size:32px;margin:20px 0 10px">Laporan saya</h3><div class="grid" id="mine"></div>
  <h3 style="font-size:32px;margin:30px 0 10px">Tiket ambil saya</h3><div id="tix"></div>
  <h3 style="font-size:32px;margin:30px 0 10px">Stiker QR-Tag pelindung barang</h3>
- <div class="row"><input class="f" id="qr-item" placeholder="Nama barang, mis. Laptop ASUS" style="max-width:320px"><button class="btn" onclick="makeQR()">Buat stiker</button></div>
+ <p>Pilih barang yang sudah kamu laporkan. Saat dipindai, QR menampilkan foto barang tersebut.</p>
+ <div class="row"><select class="f" id="qr-item" style="max-width:320px"><option value="">Pilih barang dari laporanmu</option></select><button class="btn" onclick="makeQR()">Buat stiker</button></div>
  <div id="qrout" style="margin-top:16px"></div>
 </div></section>
 
@@ -163,5 +164,14 @@
 <div id="printarea"></div>
 
 <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+<script src="{{ url_for('static', filename='js/catalog.js') }}"></script>
+<script src="{{ url_for('static', filename='js/claims.js') }}"></script>
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+<script src="{{ url_for('static', filename='js/mascot.js') }}"></script>
+<script src="{{ url_for('static', filename='js/tour.js') }}"></script>
+<script src="{{ url_for('static', filename='js/init.js') }}"></script>
 </body>
 </html>
