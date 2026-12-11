@@ -1,4 +1,3 @@
-/* LAPOR */
 $("r-cat").innerHTML =
   '<option value="">(Pilih kategori)</option>' +
   CATS.map((c) => `<option>${c}</option>`).join("");

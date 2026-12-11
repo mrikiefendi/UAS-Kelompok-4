@@ -1,4 +1,3 @@
-/* TUR */
 const TOUR = [
   ["#q", "Ketik nama barang di sini. Hasilnya langsung tersaring."],
   ["#zones", "Pilih zona kampus untuk melihat jumlah barang di tiap titik."],

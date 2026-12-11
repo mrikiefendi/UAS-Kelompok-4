@@ -1,0 +1,245 @@
+<!-- BERANDA -->
+<section class="view on" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>Temukan kembali barangmu yang <em>tertinggal</em> di kampus.</h1>
+      <p>
+        Lapor, cocokkan, dan klaim barang hilang di UNU Yogyakarta. Barang
+        berharga dijaga petugas posko, bukan dititip sembarang tangan.
+      </p>
+      <div class="cta">
+        <button class="btn lime" onclick="go('lapor')">Lapor sekarang</button
+        ><button
+          class="btn ghost"
+          onclick="document.getElementById('katalog').scrollIntoView()"
+        >
+          Lihat katalog
+        </button>
+      </div>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <div class="c c1">
+        <b>Tumbler hijau</b>Ditemukan di Kantin, 2 jam lalu
+      </div>
+      <div class="c c2"><b>Kunci motor</b>Diamankan di Posko Admin</div>
+      <div class="c c3"><b>Jaket almamater</b>Dikembalikan hari ini</div>
+    </div>
+  </div>
+  <svg
+    class="wave"
+    viewBox="0 0 1200 60"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <path
+      fill="#F6F4EB"
+      d="M0 60V30Q25 0 50 30T100 30T150 30T200 30T250 30T300 30T350 30T400 30T450 30T500 30T550 30T600 30T650 30T700 30T750 30T800 30T850 30T900 30T950 30T1000 30T1050 30T1100 30T1150 30T1200 30V60Z"
+    />
+  </svg>
+
+  <div class="sec plain" style="text-align: center">
+    <h2>Kenalan dengan Mas Kipas, detektif kampus.</h2>
+    <p>Klik salah satu kartu untuk melihat cara kerjanya.</p>
+    <div class="mascot">
+      <button class="co" data-k="0">
+        <b>Lapor real-time</b><small>Foto dan lokasi, 30 detik</small>
+      </button>
+      <button class="co" data-k="1">
+        <b>Smart auto-match</b><small>Hilang dan temuan dicocokkan</small>
+      </button>
+      <button class="co" data-k="2">
+        <b>Blind-verification</b><small>Kuis kepemilikan rahasia</small>
+      </button>
+      <button class="co" data-k="3">
+        <b>Posko aman admin</b><small>Barang berharga dijaga petugas</small>
+      </button>
+      <svg
+        id="owl"
+        viewBox="0 0 200 230"
+        aria-label="Maskot Mas Kipas, burung hantu detektif"
+      >
+        <ellipse cx="100" cy="140" rx="70" ry="80" fill="#0F3D2E" />
+        <ellipse cx="100" cy="165" rx="42" ry="52" fill="#F6F4EB" />
+        <path
+          d="M62 150q38 22 76 0M66 172q34 20 68 0"
+          stroke="#9CC66B"
+          stroke-width="5"
+          fill="none"
+          stroke-linecap="round"
+        />
+        <circle cx="70" cy="105" r="31" fill="#F6F4EB" />
+        <circle cx="130" cy="105" r="31" fill="#F6F4EB" />
+        <g class="eye">
+          <circle class="pup" cx="72" cy="107" r="14" fill="#0F3D2E" />
+          <circle cx="76" cy="102" r="4" fill="#9CC66B" />
+        </g>
+        <g class="eye">
+          <circle class="pup" cx="128" cy="107" r="14" fill="#0F3D2E" />
+          <circle cx="132" cy="102" r="4" fill="#9CC66B" />
+        </g>
+        <path d="M92 118l8 14 8-14z" fill="#9CC66B" />
+        <path d="M40 78q60-60 120 0z" fill="#28594B" />
+        <rect x="30" y="76" width="140" height="9" rx="4" fill="#9CC66B" />
+        <circle
+          cx="168"
+          cy="170"
+          r="18"
+          fill="none"
+          stroke="#9CC66B"
+          stroke-width="7"
+        />
+        <path
+          d="M180 183l16 20"
+          stroke="#9CC66B"
+          stroke-width="8"
+          stroke-linecap="round"
+        />
+        <path
+          d="M78 214l-6 12M122 214l6 12"
+          stroke="#9CC66B"
+          stroke-width="6"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
+    <div id="demo">
+      Pilih salah satu fitur di atas. Saya akan tunjukkan demonya di sini.
+    </div>
+  </div>
+
+  <div class="sec sage" style="background-image: none">
+    <div class="stats" id="hstats"></div>
+  </div>
+  <div class="sec dark" style="background-image: none">
+    <h2>Cara kerja LacakU</h2>
+    <div class="steps">
+      <div class="stp">
+        <b>01</b>Lapor<br />Foto, lokasi, dan tanggal kejadian. Admin
+        memverifikasi laporan.
+      </div>
+      <div class="stp">
+        <b>02</b>Dicocokkan<br />Auto-match dan Telusur Jejak mencari barang di
+        sepanjang rutemu.
+      </div>
+      <div class="stp">
+        <b>03</b>Verifikasi<br />Jawab kuis rahasia, lalu chat dengan petugas
+        posko.
+      </div>
+      <div class="stp">
+        <b>04</b>Tiket ambil<br />Kode sekali pakai berlaku 24 jam untuk
+        mengambil barang.
+      </div>
+    </div>
+  </div>
+  <div class="sec dark" style="background-image: none" id="alarm">
+    <h2>Alarm Barang</h2>
+    <p style="max-width: 60ch">
+      Pasang kata kunci barang yang kamu cari. Begitu laporan temuan yang cocok
+      disetujui admin, kamu langsung diberi tahu.
+    </p>
+    <div class="row" style="margin: 14px 0">
+      <input
+        class="f"
+        id="al-k"
+        placeholder="Contoh: tumbler, payung, KTM"
+        style="max-width: 300px; color: var(--forest)"
+      /><select
+        class="f"
+        id="al-c"
+        style="max-width: 210px; color: var(--forest)"
+      ></select
+      ><button class="btn lime" onclick="addAlarm()">Pasang alarm</button
+      ><button class="btn ghost" onclick="testAlarm()">Uji alarm</button>
+    </div>
+    <div id="al-list"></div>
+  </div>
+  <div class="sec" id="jejak">
+    <h2>Telusur Jejak: ke mana saja kamu hari ini?</h2>
+    <p>
+      Pilih zona yang kamu lewati secara berurutan. Mas Kipas mencari barang
+      temuan di sepanjang rutemu.
+    </p>
+    <div class="chips" id="chips"></div>
+    <div class="row">
+      <button class="btn" onclick="renderRoute(1)">Telusuri rute</button
+      ><button
+        class="btn ghost"
+        onclick="
+          S.route = [];
+          renderRoute();
+        "
+      >
+        Reset
+      </button>
+    </div>
+    <div id="routeout" style="margin-top: 16px"></div>
+  </div>
+  <div class="sec" id="katalog">
+    <h2>Katalog barang kampus</h2>
+    <div class="zones" id="zones"></div>
+    <div class="bar">
+      <input
+        id="q"
+        placeholder="Cari tumbler, jaket, dompet..."
+        oninput="renderCards()"
+        aria-label="Cari barang"
+      />
+      <select id="ft" onchange="renderCards()" aria-label="Filter tipe">
+        <option value="">Semua tipe</option>
+        <option value="hilang">Kehilangan</option>
+        <option value="temu">Penemuan</option>
+      </select>
+      <select id="fs" onchange="renderCards()" aria-label="Filter status">
+        <option value="">Semua status</option>
+        <option>Dicari</option>
+        <option>Ditemukan</option>
+        <option>Siap diambil</option>
+        <option>Dikembalikan</option>
+      </select>
+    </div>
+    <div class="grid" id="cards"></div>
+  </div>
+  <div class="sec plain">
+    <h2>Pertanyaan umum</h2>
+    <details>
+      <summary>Kenapa foto barang berharga diburamkan?</summary>
+      <p>
+        Agar ciri khusus barang hanya diketahui pemilik asli. Pengklaim harus
+        menjawab kuis rahasia lebih dulu.
+      </p>
+    </details>
+    <details>
+      <summary>Apa itu tiket ambil?</summary>
+      <p>
+        Kode 6 digit dan QR sekali pakai yang terbit setelah admin menyetujui
+        klaimmu. Berlaku 24 jam dan diverifikasi petugas saat serah terima.
+      </p>
+    </details>
+    <details>
+      <summary>Kenapa laporanku belum tampil?</summary>
+      <p>
+        Setiap laporan diperiksa admin lebih dulu. Status dan jejaknya bisa
+        dilihat di Profil.
+      </p>
+    </details>
+    <details>
+      <summary>Apa yang terjadi jika barang tidak diklaim?</summary>
+      <p>
+        Barang temuan disimpan di posko selama 90 hari. Sisa waktunya tampil di
+        halaman detail.
+      </p>
+    </details>
+  </div>
+  <div class="sec dark" style="background-image: none">
+    <h2>Posko Admin (contoh)</h2>
+    <p>
+      Gedung Utama Lt.1, dekat resepsionis. Senin sampai Jumat, 08.00 sampai
+      16.00. Bawa KTM dan tiket ambilmu.
+    </p>
+  </div>
+  <footer>
+    <h3>LacakU</h3>
+    Kelompok 4, Teknik Informatika UNU Yogyakarta. Prototype interaktif, data
+    hanya tersimpan di halaman ini.
+  </footer>
+</section>
