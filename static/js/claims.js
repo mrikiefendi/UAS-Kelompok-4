@@ -130,7 +130,7 @@ function addLog(i, e) {
   i.log.push({ t: today, e });
 }
 function giveKarma(i) {
-  if (i.type === "temu" && i.owner !== "admin@unu-jogja.ac.id")
+  if (i.type === "temu" && i.owner !== POSKO_OWNER)
     S.karma[i.owner] = (S.karma[i.owner] || 0) + 10;
 }
 function chance(i) {

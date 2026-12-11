@@ -8,8 +8,7 @@
         <div id="l1">
           <p>
             Gunakan email kampus <b>@unu-jogja.ac.id</b> atau nomor HP. Akun
-            baru terdaftar otomatis. Coba <b>admin@unu-jogja.ac.id</b> untuk
-            masuk sebagai petugas posko.
+            baru terdaftar otomatis.
           </p>
           <label>Email kampus atau nomor HP</label
           ><input class="f" id="l-id" placeholder="nama@unu-jogja.ac.id" />
@@ -18,6 +17,21 @@
             <button class="btn" onclick="loginStep1()">
               Kirim kode perangkat
             </button>
+          </div>
+          <button class="btn ghost sm" type="button" onclick="showAdminLogin()">
+            Masuk sebagai petugas
+          </button>
+        </div>
+        <div id="admin-login" style="display: none">
+          <p>Masuk dengan kredensial petugas yang diberikan oleh administrator.</p>
+          <label for="admin-email">Email petugas</label>
+          <input class="f" id="admin-email" type="email" autocomplete="username" />
+          <label for="admin-password">Kata sandi</label>
+          <input class="f" id="admin-password" type="password" autocomplete="current-password" />
+          <div class="err" id="e-admin"></div>
+          <div class="row">
+            <button class="btn" type="button" onclick="adminLogin()">Masuk dashboard</button>
+            <button class="btn ghost" type="button" onclick="showMemberLogin()">Kembali</button>
           </div>
         </div>
         <div id="l2" style="display: none">

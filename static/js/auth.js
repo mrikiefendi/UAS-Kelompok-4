@@ -32,7 +32,16 @@ let pend = null;
 function authClick() {
   S.user ? logout() : openM("m-login");
 }
-function loginStep1() {
+function showAdminLogin() {
+  $("l1").style.display = "none";
+  $("l2").style.display = "none";
+  $("admin-login").style.display = "block";
+}
+function showMemberLogin() {
+  $("admin-login").style.display = "none";
+  $("l1").style.display = "block";
+}
+async function loginStep1() {
   const v = $("l-id").value.trim();
   const ok =
     /^[\w.+-]+@unu-jogja\.ac\.id$/i.test(v) || /^(\+62|08)\d{8,12}$/.test(v);
@@ -40,6 +49,25 @@ function loginStep1() {
     ? ""
     : "Gunakan email @unu-jogja.ac.id atau nomor HP (08... / +62...).";
   if (!ok) return;
+
+  try {
+    const response = await fetch("/api/auth/account-type", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: v }),
+    });
+    const account = await response.json();
+    if (account.admin) {
+      $("admin-email").value = v;
+      showAdminLogin();
+      $("admin-password").focus();
+      return;
+    }
+  } catch {
+    $("e-l").textContent = "Tidak dapat terhubung ke server. Coba lagi.";
+    return;
+  }
+
   const d = devName(),
     code = String((hash(v + d) % 900000) + 100000);
   pend = { v: v.toLowerCase(), d, code };
@@ -55,7 +83,7 @@ function loginStep2() {
   }
   S.user = {
     id: pend.v,
-    admin: pend.v === "admin@unu-jogja.ac.id",
+    admin: false,
     dev: pend.d,
   };
   closeM("m-login");
@@ -63,10 +91,35 @@ function loginStep2() {
   $("l2").style.display = "none";
   $("l-code").value = "";
   syncAuth();
-  toast("Berhasil masuk" + (S.user.admin ? " sebagai admin" : ""));
-  if (S.user.admin) go("admin");
+  toast("Berhasil masuk");
 }
-function logout() {
+async function adminLogin() {
+  const email = $("admin-email").value.trim();
+  const password = $("admin-password").value;
+  $("e-admin").textContent = "";
+  try {
+    const response = await fetch("/api/admin/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Login petugas gagal.");
+
+    S.user = { id: result.id, admin: true, dev: devName() };
+    $("admin-password").value = "";
+    closeM("m-login");
+    window.location.reload();
+  } catch (error) {
+    $("e-admin").textContent = error.message;
+  }
+}
+async function logout() {
+  if (S.user?.admin) {
+    await fetch("/api/admin/logout", { method: "POST" });
+    window.location.reload();
+    return;
+  }
   S.user = null;
   syncAuth();
   go("home");

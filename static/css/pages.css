@@ -35,6 +35,19 @@
   margin-top: 26px;
 }
 
+.stack {
+  position: relative;
+  height: 340px;
+}
+
+.stack .c {
+  position: absolute;
+  border-radius: 28px;
+  padding: 18px;
+  width: 240px;
+  box-shadow: 0 18px 30px #0006;
+}
+
 .c1 {
   background: var(--sage);
   color: var(--forest);

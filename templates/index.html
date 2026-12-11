@@ -4,6 +4,8 @@
   {% include "pages/home.html" %}
   {% include "pages/report_form.html" %}
   {% include "pages/profile_page.html" %}
-  {% include "pages/admin_page.html" %}
+  {% if session.get("admin_authenticated") %}
+    {% include "pages/admin_page.html" %}
+  {% endif %}
   {% include "pages/modals.html" %}
 {% endblock %}

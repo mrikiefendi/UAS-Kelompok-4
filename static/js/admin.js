@@ -132,7 +132,7 @@ function adminAdd() {
     date: today,
     desc: "Diinput petugas posko.",
     status: "Ditemukan",
-    owner: "admin@unu-jogja.ac.id",
+    owner: POSKO_OWNER,
     ok: 1,
     q: "Sebutkan ciri khusus barang.",
     a: "x",

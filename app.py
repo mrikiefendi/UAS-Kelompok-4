@@ -1,16 +1,33 @@
 import base64
 import binascii
+import hmac
 from io import BytesIO
+import os
 from pathlib import Path
 import re
+import secrets
 import sqlite3
 from uuid import uuid4
 
 import qrcode
-from flask import Flask, abort, jsonify, make_response, render_template, request, url_for
+from dotenv import load_dotenv
+from flask import (
+    Flask,
+    abort,
+    jsonify,
+    make_response,
+    render_template,
+    request,
+    session,
+    url_for,
+)
 from qrcode.image.svg import SvgPathImage
 
+load_dotenv()
+
 app = Flask(__name__)
+app.secret_key = os.environ.get("LACAKU_SECRET_KEY") or secrets.token_hex(32)
+app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
 DATABASE = Path(app.instance_path) / "lacaku.sqlite3"
 Path(app.instance_path).mkdir(parents=True, exist_ok=True)
@@ -33,6 +50,53 @@ init_database()
 @app.get("/")
 def home():
     return render_template("index.html")
+
+
+@app.post("/api/admin/login")
+def admin_login():
+    admin_email = os.environ.get("LACAKU_ADMIN_EMAIL", "").strip()
+    admin_password = os.environ.get("LACAKU_ADMIN_PASSWORD", "")
+    if not admin_email or not admin_password:
+        return jsonify(error="Login petugas belum dikonfigurasi di server."), 503
+
+    data = request.get_json(silent=True) or {}
+    email = str(data.get("email", "")).strip()
+    password = str(data.get("password", ""))
+    valid_email = hmac.compare_digest(email.casefold(), admin_email.casefold())
+    valid_password = hmac.compare_digest(password, admin_password)
+    if not (valid_email and valid_password):
+        return jsonify(error="Email atau kata sandi petugas salah."), 401
+
+    session.clear()
+    session["admin_authenticated"] = True
+    session["admin_email"] = admin_email
+    return jsonify(id=admin_email, authenticated=True)
+
+
+@app.post("/api/auth/account-type")
+def account_type():
+    data = request.get_json(silent=True) or {}
+    entered_email = str(data.get("email", "")).strip()
+    admin_email = os.environ.get("LACAKU_ADMIN_EMAIL", "").strip()
+    is_admin_account = bool(admin_email) and hmac.compare_digest(
+        entered_email.casefold(), admin_email.casefold()
+    )
+    return jsonify(admin=is_admin_account)
+
+
+@app.get("/api/admin/session")
+def admin_session():
+    authenticated = session.get("admin_authenticated") is True
+    return jsonify(
+        authenticated=authenticated,
+        id=session.get("admin_email", "") if authenticated else "",
+    )
+
+
+@app.post("/api/admin/logout")
+def admin_logout():
+    session.clear()
+    return jsonify(authenticated=False)
 
 
 @app.get("/qr.svg")

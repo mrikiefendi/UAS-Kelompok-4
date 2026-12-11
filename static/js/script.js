@@ -7,17 +7,7 @@ const VAL = [
   ],
   GEN = ["Tumbler", "Jaket", "Buku", "Payung", "Helm"],
   CATS = [...GEN, ...VAL];
-const LOCS = [
-  "Kantin",
-  "Masjid",
-  "Gedung Utama Lt.1",
-  "Gedung Utama Lt.2",
-  "Gedung Utama Lt.3",
-  "Gedung Utama Lt.4",
-  "Perpustakaan",
-  "Parkiran",
-  "KM/Toilet",
-];
+const POSKO_OWNER = "posko";
 const today = new Date().toISOString().slice(0, 10);
 const ago = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
 const COL = {
@@ -57,7 +47,7 @@ let S = {
       title: "Jaket almamater UNU",
       type: "hilang",
       cat: "Jaket",
-      loc: "Masjid",
+      loc: "Masjid Pria Lt.5",
       date: ago(2),
       desc: "Ukuran L, nama di label dalam.",
       status: "Dicari",
@@ -73,7 +63,7 @@ let S = {
       date: ago(1),
       desc: "Berisi kartu dan uang tunai.",
       status: "Ditemukan",
-      owner: "admin@unu-jogja.ac.id",
+      owner: POSKO_OWNER,
       ok: 1,
       q: "Apa warna kartu paling depan?",
       a: "biru",
@@ -87,7 +77,7 @@ let S = {
       date: ago(3),
       desc: "Gantungan karakter kecil.",
       status: "Ditemukan",
-      owner: "admin@unu-jogja.ac.id",
+      owner: POSKO_OWNER,
       ok: 1,
       q: "Apa warna tali gantungan kunci?",
       a: "merah",
@@ -113,7 +103,7 @@ let S = {
       date: ago(0),
       desc: "Ditemukan di wastafel.",
       status: "Ditemukan",
-      owner: "admin@unu-jogja.ac.id",
+      owner: POSKO_OWNER,
       ok: 1,
       q: "Apa wallpaper layar kunci?",
       a: "pantai",
@@ -202,5 +192,7 @@ function go(v) {
   if (window.matchMedia("(max-width: 820px)").matches)
     window.scrollTo({ top: 0, behavior: "smooth" });
   else scrollTo(0, 0);
-  ({ home: renderCards, profil: renderMine, admin: renderAdmin })[v]?.();
+  const renderers = { home: renderCards, profil: renderMine };
+  if (typeof renderAdmin === "function") renderers.admin = renderAdmin;
+  renderers[v]?.();
 }
