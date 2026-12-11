@@ -1,3 +1,17 @@
-<div class="modal" id="m-chat"><div class="box w"><button class="x" onclick="closeM('m-chat')" aria-label="Tutup">×</button>
- <h2>Chat verifikasi</h2><p id="chead"></p><div class="chat" id="chatbox"></div>
- <div class="row"><input class="f" id="chatin" style="flex:1" placeholder="Tulis pesan..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">Kirim</button></div></div></div>
+<div class="modal" id="m-chat">
+  <div class="box w">
+    <button class="x" onclick="closeM('m-chat')" aria-label="Tutup">×</button>
+    <h2>Chat verifikasi</h2>
+    <p id="chead"></p>
+    <div class="chat" id="chatbox"></div>
+    <div class="row">
+      <input
+        class="f"
+        id="chatin"
+        style="flex: 1"
+        placeholder="Tulis pesan..."
+        onkeydown="if (event.key === 'Enter') sendChat();"
+      /><button class="btn" onclick="sendChat()">Kirim</button>
+    </div>
+  </div>
+</div>

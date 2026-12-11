@@ -1,5 +1,34 @@
-{% extends "base.html" %}
-{% block content %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LacakU</title>
+<meta name="claude:search" content="Prototype web LacakU, sistem kehilangan dan penemuan barang kampus UNU Yogyakarta. Pengguna melapor, mencari, mengklaim barang lewat kuis verifikasi, dan admin posko mengelola barang berharga. Tampilan editorial hijau hutan dan krem dengan maskot burung hantu. Mirip lost and found app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<nav id="pill" aria-label="Navigasi utama">
+ <div class="logo" onclick="go('home')">Lacak<i>U</i></div>
+ <div class="links">
+  <a data-v="home" class="on" onclick="go('home')">Beranda</a>
+  <a data-v="lapor" onclick="go('lapor')">Lapor</a>
+  <a data-v="profil" onclick="go('profil')">Profil</a>
+  <a data-v="admin" id="navAdmin" style="display:none" onclick="go('admin')">Dashboard</a>
+ </div>
+ <span id="who"></span>
+ <button class="btn sm" id="authBtn" onclick="authClick()">Masuk</button>
+</nav>
+<div id="tabbar" role="tablist" aria-label="Menu bawah">
+ <button data-v="home" class="on" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Beranda</button>
+ <button data-v="lapor" onclick="go('lapor')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Lapor</button>
+ <button data-v="profil" onclick="go('profil')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Profil</button>
+ <button data-v="admin" id="tbAdmin" style="display:none" onclick="go('admin')"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Admin</button>
+</div>
+
+<!-- BERANDA -->
 <section class="view on" id="v-home">
  <div class="hero">
   <div>
@@ -39,21 +68,100 @@
   <div id="demo">Pilih salah satu fitur di atas. Saya akan tunjukkan demonya di sini.</div>
  </div>
 
+ <div class='sec sage' style='background-image:none'><div class='stats' id='hstats'></div></div>
+ <div class='sec dark' style='background-image:none'><h2>Cara kerja LacakU</h2><div class='steps'><div class='stp'><b>01</b>Lapor<br>Foto, lokasi, dan tanggal kejadian. Admin memverifikasi laporan.</div><div class='stp'><b>02</b>Dicocokkan<br>Auto-match dan Telusur Jejak mencari barang di sepanjang rutemu.</div><div class='stp'><b>03</b>Verifikasi<br>Jawab kuis rahasia, lalu chat dengan petugas posko.</div><div class='stp'><b>04</b>Tiket ambil<br>Kode sekali pakai berlaku 24 jam untuk mengambil barang.</div></div></div>
+ <div class='sec dark' style='background-image:none' id='alarm'><h2>Alarm Barang</h2><p style='max-width:60ch'>Pasang kata kunci barang yang kamu cari. Begitu laporan temuan yang cocok disetujui admin, kamu langsung diberi tahu.</p>
+ <div class='row' style='margin:14px 0'><input class='f' id='al-k' placeholder='Contoh: tumbler, payung, KTM' style='max-width:300px;color:var(--forest)'><select class='f' id='al-c' style='max-width:210px;color:var(--forest)'></select><button class='btn lime' onclick='addAlarm()'>Pasang alarm</button><button class='btn ghost' onclick='testAlarm()'>Uji alarm</button></div>
+ <div id='al-list'></div></div>
+ <div class='sec' id='jejak'><h2>Telusur Jejak: ke mana saja kamu hari ini?</h2><p>Pilih zona yang kamu lewati secara berurutan. Mas Kipas mencari barang temuan di sepanjang rutemu.</p><div class='chips' id='chips'></div><div class='row'><button class='btn' onclick='renderRoute(1)'>Telusuri rute</button><button class='btn ghost' onclick="S.route=[];renderRoute()">Reset</button></div><div id='routeout' style='margin-top:16px'></div></div>
  <div class="sec" id="katalog">
   <h2>Katalog barang kampus</h2>
   <div class="zones" id="zones"></div>
   <div class="bar">
    <input id="q" placeholder="Cari tumbler, jaket, dompet..." oninput="renderCards()" aria-label="Cari barang">
    <select id="ft" onchange="renderCards()" aria-label="Filter tipe"><option value="">Semua tipe</option><option value="hilang">Kehilangan</option><option value="temu">Penemuan</option></select>
-   <select id="fs" onchange="renderCards()" aria-label="Filter status"><option value="">Semua status</option><option>Dicari</option><option>Ditemukan</option><option>Dikembalikan</option></select>
+   <select id="fs" onchange="renderCards()" aria-label="Filter status"><option value="">Semua status</option><option>Dicari</option><option>Ditemukan</option><option>Siap diambil</option><option>Dikembalikan</option></select>
   </div>
   <div class="grid" id="cards"></div>
  </div>
+ <div class='sec plain'><h2>Pertanyaan umum</h2>
+ <details><summary>Kenapa foto barang berharga diburamkan?</summary><p>Agar ciri khusus barang hanya diketahui pemilik asli. Pengklaim harus menjawab kuis rahasia lebih dulu.</p></details>
+ <details><summary>Apa itu tiket ambil?</summary><p>Kode 6 digit dan QR sekali pakai yang terbit setelah admin menyetujui klaimmu. Berlaku 24 jam dan diverifikasi petugas saat serah terima.</p></details>
+ <details><summary>Kenapa laporanku belum tampil?</summary><p>Setiap laporan diperiksa admin lebih dulu. Status dan jejaknya bisa dilihat di Profil.</p></details>
+ <details><summary>Apa yang terjadi jika barang tidak diklaim?</summary><p>Barang temuan disimpan di posko selama 90 hari. Sisa waktunya tampil di halaman detail.</p></details></div>
+ <div class='sec dark' style='background-image:none'><h2>Posko Admin (contoh)</h2><p>Gedung Utama Lt.1, dekat resepsionis. Senin sampai Jumat, 08.00 sampai 16.00. Bawa KTM dan tiket ambilmu.</p></div>
  <footer><h3>LacakU</h3>Kelompok 4, Teknik Informatika UNU Yogyakarta. Prototype interaktif, data hanya tersimpan di halaman ini.</footer>
 </section>
-{% include "lapor.html" %}
-{% include "profil.html" %}
-{% include "admin.html" %}
-{% include "login.html" %}
-{% include "detail.html" %}
-{% endblock %}
+
+<!-- LAPOR -->
+<section class="view" id="v-lapor"><div class="sec" style="min-height:80vh">
+ <div class="box w" style="margin:auto;background:#fffc">
+ <h2>Buat laporan</h2>
+ <p>Laporan diperiksa admin lebih dulu sebelum tampil di katalog.</p>
+ <label>Judul barang *</label><input class="f" id="r-title" oninput="matchCheck()"><div class="err" id="e-title"></div>
+ <div id="match"></div>
+ <div class="two"><div><label>Tipe</label><select class="f" id="r-type"><option value="hilang">Kehilangan</option><option value="temu">Penemuan</option></select></div>
+ <div><label>Kategori</label><select class="f" id="r-cat" onchange="valNote();matchCheck()"></select></div></div>
+ <div class="note" id="valnote">Barang berharga akan diamankan di Posko Admin. Kamu tidak bisa mengubah atau menghapusnya sendiri. Foto kartu identitas disensor otomatis.</div>
+ <div class="two"><div><label>Lokasi kampus *</label><select class="f" id="r-loc"></select></div>
+ <div><label>Tanggal kejadian *</label><input type="date" class="f" id="r-date"><div class="err" id="e-date"></div></div></div>
+ <label>Foto barang * (.jpg, .jpeg, .png, .webp)</label><input type="file" class="f" id="r-img" accept=".jpg,.jpeg,.png,.webp" onchange="prevImg()">
+ <div class="err" id="e-img"></div><img id="prev" alt="Pratinjau foto" style="display:none;max-height:160px;border-radius:20px">
+ <label>Deskripsi</label><textarea class="f" id="r-desc" rows="3"></textarea>
+ <div id="quizset" style="display:none"><label>Pertanyaan verifikasi rahasia (untuk penemu)</label><input class="f" id="r-q" placeholder="Contoh: Apa warna wallpaper layar kunci?"><label>Jawaban benar</label><input class="f" id="r-a"></div>
+ <div class="row" style="margin-top:18px"><button class="btn" onclick="submitReport()">Kirim laporan</button><button class="btn ghost" onclick="go('home')">Batal</button></div>
+ </div>
+</div></section>
+
+<!-- PROFIL -->
+<section class="view" id="v-profil"><div class="sec" style="min-height:80vh">
+ <h2>Profil saya</h2><p id="pinfo"></p>
+ <h3 style="font-size:32px;margin:20px 0 10px">Laporan saya</h3><div class="grid" id="mine"></div>
+ <h3 style="font-size:32px;margin:30px 0 10px">Tiket ambil saya</h3><div id="tix"></div>
+ <h3 style="font-size:32px;margin:30px 0 10px">Stiker QR-Tag pelindung barang</h3>
+ <div class="row"><input class="f" id="qr-item" placeholder="Nama barang, mis. Laptop ASUS" style="max-width:320px"><button class="btn" onclick="makeQR()">Buat stiker</button></div>
+ <div id="qrout" style="margin-top:16px"></div>
+</div></section>
+
+<!-- ADMIN -->
+<section class="view" id="v-admin"><div class="sec" style="min-height:80vh">
+ <h2>Dashboard admin dan posko</h2>
+ <div class="stats" id="stats"></div>
+ <h3 style="font-size:30px;margin-bottom:8px">Laporan menunggu verifikasi</h3><div class="tw" id="queue"></div>
+ <h3 style="font-size:30px;margin-bottom:8px">Klaim masuk</h3><div class="tw" id="claims"></div>
+ <h3 style="font-size:30px;margin-bottom:8px">Verifikasi tiket ambil</h3><div class="row" style="margin-bottom:6px"><input class="f" id="tkin" inputmode="numeric" placeholder="Kode tiket 6 digit" style="max-width:240px"><button class="btn" onclick="verTicket()">Verifikasi</button></div><div class="err" id="tkres"></div><div style="margin-bottom:26px"></div>
+ <h3 style="font-size:30px;margin-bottom:8px">Barang berharga (CRUD penuh)</h3><div class="row" style="margin-bottom:10px"><button class="btn sm" onclick="adminAdd()">Tambah barang</button></div><div class="tw" id="valtbl"></div>
+ <h3 style="font-size:30px;margin-bottom:8px">Inbox chat klaim</h3><div id="inbox"></div>
+</div></section>
+
+<!-- MODALS -->
+<div class="modal" id="m-login"><div class="box"><button class="x" onclick="closeM('m-login')" aria-label="Tutup">×</button>
+ <h2>Masuk ke LacakU</h2>
+ <div id="l1"><p>Gunakan email kampus <b>@unu-jogja.ac.id</b> atau nomor HP. Akun baru terdaftar otomatis. Coba <b>admin@unu-jogja.ac.id</b> untuk masuk sebagai petugas posko.</p>
+ <label>Email kampus atau nomor HP</label><input class="f" id="l-id" placeholder="nama@unu-jogja.ac.id"><div class="err" id="e-l"></div>
+ <div class="row"><button class="btn" onclick="loginStep1()">Kirim kode perangkat</button></div></div>
+ <div id="l2" style="display:none"><p>Perangkat terdeteksi: <b id="dev"></b>. Kode ini hanya berlaku untuk perangkat ini.</p><div class="code" id="dcode"></div>
+ <label>Masukkan kode untuk konfirmasi</label><input class="f" id="l-code" inputmode="numeric" maxlength="6"><div class="err" id="e-c"></div>
+ <div class="row"><button class="btn" onclick="loginStep2()">Konfirmasi masuk</button></div></div>
+</div></div>
+
+<div class="modal" id="m-detail"><div class="box w"><button class="x" onclick="closeM('m-detail')" aria-label="Tutup">×</button><div id="detail"></div></div></div>
+
+<div class="modal" id="m-quiz"><div class="box"><button class="x" onclick="closeM('m-quiz')" aria-label="Tutup">×</button>
+ <h2>Verifikasi kepemilikan</h2><p id="qq"></p><input class="f" id="qa" placeholder="Jawabanmu"><div class="err" id="e-qa"></div>
+ <div class="row"><button class="btn" onclick="submitClaim()">Kirim jawaban</button></div></div></div>
+
+<div class="modal" id="m-chat"><div class="box w"><button class="x" onclick="closeM('m-chat')" aria-label="Tutup">×</button>
+ <h2>Chat verifikasi</h2><p id="chead"></p><div class="chat" id="chatbox"></div>
+ <div class="row"><input class="f" id="chatin" style="flex:1" placeholder="Tulis pesan..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">Kirim</button></div></div></div>
+
+<div id="guide">
+ <div id="gb"><div id="gt"></div><div class="row"><button class="btn ghost sm" onclick="endTour()">Tutup</button><button class="btn lime sm" id="gn" onclick="tourNext()">Lanjut</button></div></div>
+ <button id="gm" onclick="startTour()" aria-label="Pandu saya"><svg viewBox="0 0 200 200"><circle cx="100" cy="110" r="70" fill="#0F3D2E"/><circle cx="70" cy="100" r="26" fill="#F6F4EB"/><circle cx="130" cy="100" r="26" fill="#F6F4EB"/><circle cx="72" cy="102" r="11" fill="#0F3D2E"/><circle cx="128" cy="102" r="11" fill="#0F3D2E"/><path d="M92 120l8 14 8-14z" fill="#9CC66B"/><path d="M40 70q60-56 120 0z" fill="#28594B"/></svg></button>
+</div>
+<div id="toast"></div>
+<div id="printarea"></div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

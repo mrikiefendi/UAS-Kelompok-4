@@ -1,18 +1,75 @@
-<section class="view" id="v-lapor"><div class="sec" style="min-height:80vh">
- <div class="box w" style="margin:auto;background:#fffc">
- <h2>Buat laporan</h2>
- <p>Laporan diperiksa admin lebih dulu sebelum tampil di katalog.</p>
- <label>Judul barang *</label><input class="f" id="r-title" oninput="matchCheck()"><div class="err" id="e-title"></div>
- <div id="match"></div>
- <div class="two"><div><label>Tipe</label><select class="f" id="r-type"><option value="hilang">Kehilangan</option><option value="temu">Penemuan</option></select></div>
- <div><label>Kategori</label><select class="f" id="r-cat" onchange="valNote();matchCheck()"></select></div></div>
- <div class="note" id="valnote">Barang berharga akan diamankan di Posko Admin. Kamu tidak bisa mengubah atau menghapusnya sendiri.</div>
- <div class="two"><div><label>Lokasi kampus *</label><select class="f" id="r-loc"></select></div>
- <div><label>Tanggal kejadian *</label><input type="date" class="f" id="r-date"><div class="err" id="e-date"></div></div></div>
- <label>Foto barang * (.jpg, .jpeg, .png, .webp)</label><input type="file" class="f" id="r-img" accept=".jpg,.jpeg,.png,.webp" onchange="prevImg()">
- <div class="err" id="e-img"></div><img id="prev" alt="Pratinjau foto" style="display:none;max-height:160px;border-radius:20px">
- <label>Deskripsi</label><textarea class="f" id="r-desc" rows="3"></textarea>
- <div id="quizset" style="display:none"><label>Pertanyaan verifikasi rahasia (untuk penemu)</label><input class="f" id="r-q" placeholder="Contoh: Apa warna wallpaper layar kunci?"><label>Jawaban benar</label><input class="f" id="r-a"></div>
- <div class="row" style="margin-top:18px"><button class="btn" onclick="submitReport()">Kirim laporan</button><button class="btn ghost" onclick="go('home')">Batal</button></div>
- </div>
-</div></section>
+<section class="view" id="v-lapor">
+  <div class="sec" style="min-height: 80vh">
+    <div class="box w" style="margin: auto; background: #fffc">
+      <h2>Buat laporan</h2>
+      <p>Laporan diperiksa admin lebih dulu sebelum tampil di katalog.</p>
+      <label>Judul barang *</label
+      ><input class="f" id="r-title" oninput="matchCheck()" />
+      <div class="err" id="e-title"></div>
+      <div id="match"></div>
+      <div class="two">
+        <div>
+          <label>Tipe</label
+          ><select class="f" id="r-type">
+            <option value="hilang">Kehilangan</option>
+            <option value="temu">Penemuan</option>
+          </select>
+        </div>
+        <div>
+          <label>Kategori</label
+          ><select
+            class="f"
+            id="r-cat"
+            onchange="
+              valNote();
+              matchCheck();
+            "
+          ></select>
+        </div>
+      </div>
+      <div class="note" id="valnote">
+        Barang berharga akan diamankan di Posko Admin. Kamu tidak bisa mengubah
+        atau menghapusnya sendiri.
+      </div>
+      <div class="two">
+        <div>
+          <label>Lokasi kampus *</label
+          ><select class="f" id="r-loc"></select>
+        </div>
+        <div>
+          <label>Tanggal kejadian *</label
+          ><input type="date" class="f" id="r-date" />
+          <div class="err" id="e-date"></div>
+        </div>
+      </div>
+      <label>Foto barang * (.jpg, .jpeg, .png, .webp)</label
+      ><input
+        type="file"
+        class="f"
+        id="r-img"
+        accept=".jpg,.jpeg,.png,.webp"
+        onchange="prevImg()"
+      />
+      <div class="err" id="e-img"></div>
+      <img
+        id="prev"
+        alt="Pratinjau foto"
+        style="display: none; max-height: 160px; border-radius: 20px"
+      />
+      <label>Deskripsi</label
+      ><textarea class="f" id="r-desc" rows="3"></textarea>
+      <div id="quizset" style="display: none">
+        <label>Pertanyaan verifikasi rahasia (untuk penemu)</label
+        ><input
+          class="f"
+          id="r-q"
+          placeholder="Contoh: Apa warna wallpaper layar kunci?"
+        /><label>Jawaban benar</label><input class="f" id="r-a" />
+      </div>
+      <div class="row" style="margin-top: 18px">
+        <button class="btn" onclick="submitReport()">Kirim laporan</button
+        ><button class="btn ghost" onclick="go('home')">Batal</button>
+      </div>
+    </div>
+  </div>
+</section>

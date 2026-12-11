@@ -1,35 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LacakU</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
-<nav id="pill" aria-label="Navigasi utama">
- <div class="logo" onclick="go('home')">Lacak<i>U</i></div>
- <div class="links">
-  <a data-v="home" class="on" onclick="go('home')">Beranda</a>
-  <a data-v="lapor" onclick="go('lapor')">Lapor</a>
-  <a data-v="profil" onclick="go('profil')">Profil</a>
-  <a data-v="admin" id="navAdmin" style="display:none" onclick="go('admin')">Dashboard</a>
- </div>
- <span id="who"></span>
- <button class="btn sm" id="authBtn" onclick="authClick()">Masuk</button>
-</nav>
-<div id="tabbar" role="tablist" aria-label="Menu bawah">
- <button data-v="home" class="on" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Beranda</button>
- <button data-v="lapor" onclick="go('lapor')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Lapor</button>
- <button data-v="profil" onclick="go('profil')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Profil</button>
- <button data-v="admin" id="tbAdmin" style="display:none" onclick="go('admin')"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Admin</button>
-</div>
-{% block content %}{% endblock %}
-<div id="toast" role="status" aria-live="polite"></div>
-<div id="guide"><div id="gb"><div id="gt"></div><div class="row"><button class="btn ghost sm" onclick="endTour()">Tutup</button><button class="btn lime sm" id="gn" onclick="tourNext()">Lanjut</button></div></div><button id="gm" onclick="startTour()" aria-label="Pandu saya"><svg viewBox="0 0 200 200"><circle cx="100" cy="110" r="70" fill="#0F3D2E"/><circle cx="70" cy="100" r="26" fill="#F6F4EB"/><circle cx="130" cy="100" r="26" fill="#F6F4EB"/><circle cx="72" cy="102" r="11" fill="#0F3D2E"/><circle cx="128" cy="102" r="11" fill="#0F3D2E"/><path d="M92 120l8 14 8-14z" fill="#9CC66B"/><path d="M40 70q60-56 120 0z" fill="#28594B"/></svg></button></div>
-<div id="printarea"></div>
-<script src="{{ url_for('static', filename='js/script.js') }}"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>LacakU</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <nav id="pill" aria-label="Navigasi utama">
+      <div class="logo" onclick="go('home')">Lacak<i>U</i></div>
+      <div class="links">
+        <a data-v="home" class="on" onclick="go('home')">Beranda</a>
+        <a data-v="lapor" onclick="go('lapor')">Lapor</a>
+        <a data-v="profil" onclick="go('profil')">Profil</a>
+        <a
+          data-v="admin"
+          id="navAdmin"
+          style="display: none"
+          onclick="go('admin')"
+          >Dashboard</a
+        >
+      </div>
+      <span id="who"></span>
+      <button class="btn sm" id="authBtn" onclick="authClick()">Masuk</button>
+    </nav>
+    <div id="tabbar" role="tablist" aria-label="Menu bawah">
+      <button data-v="home" class="on" onclick="go('home')">
+        <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z" /></svg>Beranda
+      </button>
+      <button data-v="lapor" onclick="go('lapor')">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 8v8M8 12h8" /></svg
+        >Lapor
+      </button>
+      <button data-v="profil" onclick="go('profil')">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg
+        >Profil
+      </button>
+      <button
+        data-v="admin"
+        id="tbAdmin"
+        style="display: none"
+        onclick="go('admin')"
+      >
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /></svg
+        >Admin
+      </button>
+    </div>
+    {% block content %}{% endblock %}
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="guide">
+      <div id="gb">
+        <div id="gt"></div>
+        <div class="row">
+          <button class="btn ghost sm" onclick="endTour()">Tutup</button
+          ><button class="btn lime sm" id="gn" onclick="tourNext()">
+            Lanjut
+          </button>
+        </div>
+      </div>
+      <button id="gm" onclick="startTour()" aria-label="Pandu saya">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="110" r="70" fill="#0F3D2E" />
+          <circle cx="70" cy="100" r="26" fill="#F6F4EB" />
+          <circle cx="130" cy="100" r="26" fill="#F6F4EB" />
+          <circle cx="72" cy="102" r="11" fill="#0F3D2E" />
+          <circle cx="128" cy="102" r="11" fill="#0F3D2E" />
+          <path d="M92 120l8 14 8-14z" fill="#9CC66B" />
+          <path d="M40 70q60-56 120 0z" fill="#28594B" />
+        </svg>
+      </button>
+    </div>
+    <div id="printarea"></div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
 </html>

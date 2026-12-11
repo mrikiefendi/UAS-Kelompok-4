@@ -1,9 +1,32 @@
-<div class="modal" id="m-login"><div class="box"><button class="x" onclick="closeM('m-login')" aria-label="Tutup">×</button>
- <h2>Masuk ke LacakU</h2>
- <div id="l1"><p>Gunakan email kampus <b>@unu-jogja.ac.id</b> atau nomor HP. Akun baru terdaftar otomatis. Coba <b>admin@unu-jogja.ac.id</b> untuk masuk sebagai petugas posko.</p>
- <label>Email kampus atau nomor HP</label><input class="f" id="l-id" placeholder="nama@unu-jogja.ac.id"><div class="err" id="e-l"></div>
- <div class="row"><button class="btn" onclick="loginStep1()">Kirim kode perangkat</button></div></div>
- <div id="l2" style="display:none"><p>Perangkat terdeteksi: <b id="dev"></b>. Kode ini hanya berlaku untuk perangkat ini.</p><div class="code" id="dcode"></div>
- <label>Masukkan kode untuk konfirmasi</label><input class="f" id="l-code" inputmode="numeric" maxlength="6"><div class="err" id="e-c"></div>
- <div class="row"><button class="btn" onclick="loginStep2()">Konfirmasi masuk</button></div></div>
-</div></div>
+<div class="modal" id="m-login">
+  <div class="box">
+    <button class="x" onclick="closeM('m-login')" aria-label="Tutup">×</button>
+    <h2>Masuk ke LacakU</h2>
+    <div id="l1">
+      <p>
+        Gunakan email kampus <b>@unu-jogja.ac.id</b> atau nomor HP. Akun baru
+        terdaftar otomatis. Coba <b>admin@unu-jogja.ac.id</b> untuk masuk
+        sebagai petugas posko.
+      </p>
+      <label>Email kampus atau nomor HP</label
+      ><input class="f" id="l-id" placeholder="nama@unu-jogja.ac.id" />
+      <div class="err" id="e-l"></div>
+      <div class="row">
+        <button class="btn" onclick="loginStep1()">Kirim kode perangkat</button>
+      </div>
+    </div>
+    <div id="l2" style="display: none">
+      <p>
+        Perangkat terdeteksi: <b id="dev"></b>. Kode ini hanya berlaku untuk
+        perangkat ini.
+      </p>
+      <div class="code" id="dcode"></div>
+      <label>Masukkan kode untuk konfirmasi</label
+      ><input class="f" id="l-code" inputmode="numeric" maxlength="6" />
+      <div class="err" id="e-c"></div>
+      <div class="row">
+        <button class="btn" onclick="loginStep2()">Konfirmasi masuk</button>
+      </div>
+    </div>
+  </div>
+</div>

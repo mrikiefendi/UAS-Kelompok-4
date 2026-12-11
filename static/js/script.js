@@ -12,8 +12,9 @@ let S={user:null,items:[
 {id:5,title:"Payung lipat hitam",type:"hilang",cat:"Payung",loc:"Gedung Utama Lt.1",date:ago(4),desc:"Gagang ada pita kuning.",status:"Dikembalikan",owner:"budi@unu-jogja.ac.id",ok:1},
 {id:6,title:"HP Samsung layar retak",type:"temu",cat:"HP/Laptop",loc:"KM/Toilet",date:ago(0),desc:"Ditemukan di wastafel.",status:"Ditemukan",owner:"admin@unu-jogja.ac.id",ok:1,q:"Apa wallpaper layar kunci?",a:"pantai"},
 {id:7,title:"Buku Algoritma Cormen",type:"hilang",cat:"Buku",loc:"Gedung Utama Lt.3",date:ago(2),desc:"Ada coretan nama di sampul.",status:"Dicari",owner:"sari@unu-jogja.ac.id",ok:1},
-{id:8,title:"Helm half-face putih",type:"temu",cat:"Helm",loc:"Parkiran",date:ago(1),desc:"Visor sedikit baret.",status:"Ditemukan",owner:"x@unu-jogja.ac.id",ok:0}],
-claims:[],nid:9,cid:1,zone:"",cur:null,chat:null};
+{id:8,title:"Helm half-face putih",type:"temu",cat:"Helm",loc:"Parkiran",date:ago(1),desc:"Visor sedikit baret.",status:"Ditemukan",owner:"x@unu-jogja.ac.id",ok:0},
+{id:9,title:"KTM mahasiswa Teknik Informatika",type:"temu",cat:"Kartu Identitas",loc:"Gedung Utama Lt.2",date:ago(1),desc:"Ditemukan di depan ruang kelas.",status:"Ditemukan",owner:"rina@unu-jogja.ac.id",ok:1,q:"Apa semester yang tertera di KTM?",a:"5"}],
+claims:[],nid:10,cid:1,zone:"",cur:null,chat:null,route:[],alarms:[],karma:{"budi@unu-jogja.ac.id":20}};
 const $=id=>document.getElementById(id);
 const isVal=c=>VAL.includes(c),isAdmin=()=>S.user&&S.user.admin;
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
@@ -36,21 +37,36 @@ function loginStep2(){if($('l-code').value!==pend.code){$('e-c').textContent='Ko
  S.user={id:pend.v,admin:pend.v==='admin@unu-jogja.ac.id',dev:pend.d};closeM('m-login');$('l1').style.display='block';$('l2').style.display='none';$('l-code').value='';
  syncAuth();toast('Berhasil masuk'+(S.user.admin?' sebagai admin':''));if(S.user.admin)go('admin')}
 function logout(){S.user=null;syncAuth();go('home');toast('Kamu sudah keluar')}
-function syncAuth(){$('authBtn').textContent=S.user?'Keluar':'Masuk';$('who').textContent=S.user?S.user.id:'';$('navAdmin').style.display=isAdmin()?'':'none';$('tbAdmin').style.display=isAdmin()?'flex':'none';renderCards()}
+function syncAuth(){$('authBtn').textContent=S.user?'Keluar':'Masuk';$('who').textContent=S.user?S.user.id:'';$('navAdmin').style.display=isAdmin()?'':'none';$('tbAdmin').style.display=isAdmin()?'flex':'none';renderAlarms();renderCards()}
 /* KATALOG */
 function renderZones(){const live=S.items.filter(i=>i.ok);$('zones').innerHTML=`<button class="z ${S.zone?'':'on'}" onclick="S.zone='';renderCards()"><b>${live.length}</b>Semua zona</button>`+LOCS.map(l=>{const n=live.filter(i=>i.loc===l).length;return `<button class="z ${S.zone===l?'on':''}" onclick="S.zone='${l}';renderCards()"><b>${n}</b>${l}<span style="width:${Math.min(100,n*35)}%"></span></button>`}).join('')}
 const stBadge=i=>!i.ok?'<span class="badge wait">Menunggu verifikasi</span>':i.status==='Dikembalikan'?'<span class="badge ret">Dikembalikan</span>':`<span class="badge">${i.status}</span>`;
-function cardHTML(i,mine){const v=isVal(i.cat);return `<article class="card"><div class="im ${v&&i.status!=='Dikembalikan'?'blur':''}"><img src="${i.img||tile(i.cat)}" alt="${i.title}"></div><div class="bd">
+function cardHTML(i,mine){const v=isVal(i.cat);return `<article class="card"><div class="im ${v&&i.status!=='Dikembalikan'?'blur':''}"><img src="${i.img||tile(i.cat)}" alt="${i.title}">${i.cat==='Kartu Identitas'?'<div class="ov">Data disensor otomatis</div>':''}</div><div class="bd">
  <div>${stBadge(i)} ${v?'<span class="badge dk">Diamankan di Posko Admin</span>':''}</div><h3>${i.title}</h3>
  <div class="meta">${i.cat} · ${i.loc} · ${i.date}</div><div class="row" style="margin-top:auto">${mine?mineBtns(i):`<button class="btn sm" onclick="showDetail(${i.id})">Lihat detail</button>`}</div></div></article>`}
-function renderCards(){renderZones();const q=$('q').value.toLowerCase(),t=$('ft').value,s=$('fs').value;
+function renderStats(){const l=S.items.filter(i=>i.ok),r=l.filter(i=>i.status==='Dikembalikan').length,z={};l.forEach(i=>z[i.loc]=(z[i.loc]||0)+1);const top=Object.entries(z).sort((a,b)=>b[1]-a[1])[0];
+ $('hstats').innerHTML=[[l.length,'Laporan tercatat'],[r,'Barang kembali'],[l.length?Math.round(r/l.length*100)+'%':'0%','Tingkat kembali'],[top?top[0]:'-','Zona paling rawan']].map(s=>`<div class="st"><b style="${String(s[0]).length>6?'font-size:30px':''}">${s[0]}</b>${s[1]}</div>`).join('')}
+function renderRoute(go){$('chips').innerHTML=LOCS.map(l=>{const k=S.route.indexOf(l);return `<button class="chip ${k>-1?'on':''}" onclick="toggleRoute('${l}')">${k>-1?(k+1)+'. ':''}${l}</button>`}).join('');
+ if(!go){$('routeout').innerHTML='';return}
+ if(!S.route.length){$('routeout').innerHTML='<p>Pilih minimal satu zona dulu.</p>';return}
+ const r=S.items.filter(i=>i.ok&&i.type==='temu'&&S.route.includes(i.loc)&&i.status!=='Dikembalikan').sort((a,b)=>S.route.indexOf(a.loc)-S.route.indexOf(b.loc));
+ $('routeout').innerHTML=`<p><b>Rute:</b> ${S.route.join(' → ')}</p>`+(r.length?`<div class="grid">${r.map(i=>cardHTML(i)).join('')}</div>`:'<p>Belum ada barang temuan di sepanjang rute ini. Buat laporan agar kamu dikabari saat ada yang cocok.</p>')}
+function toggleRoute(l){const k=S.route.indexOf(l);k>-1?S.route.splice(k,1):S.route.push(l);renderRoute()}
+function fillAlarmCats(){$('al-c').innerHTML='<option value="">Semua kategori</option>'+CATS.map(c=>`<option>${c}</option>`).join('')}
+function addAlarm(){if(!S.user){toast('Masuk dulu untuk memasang alarm');openM('m-login');return}const k=$('al-k').value.trim().toLowerCase(),c=$('al-c').value;if(!k&&!c){toast('Isi kata kunci atau pilih kategori');return}
+ S.alarms.push({u:S.user.id,k,c,m:[]});$('al-k').value='';renderAlarms();toast('Alarm dipasang')}
+function renderAlarms(){const l=S.user?S.alarms.filter(a=>a.u===S.user.id):[];$('al-list').innerHTML=l.length?l.map(a=>`<div class="chip" style="display:block;margin-bottom:8px;color:var(--forest)"><b>${a.k||'(semua kata)'}</b> · ${a.c||'semua kategori'} · ${a.m.length} cocok${a.m.length?': '+a.m.join(', '):''} <button class="btn sm" style="margin-left:8px" onclick="delAlarm(${S.alarms.indexOf(a)})">Hapus</button></div>`).join(''):'<p>Belum ada alarm. Masuk lalu pasang alarm pertamamu.</p>'}
+function delAlarm(n){S.alarms.splice(n,1);renderAlarms()}
+function fireAlarms(i){S.alarms.forEach(a=>{if(i.type==='temu'&&(!a.c||a.c===i.cat)&&(!a.k||(i.title+' '+i.desc).toLowerCase().includes(a.k))){a.m.push(i.title);if(S.user&&S.user.id===a.u)toast('Alarm: ada temuan baru yang cocok, '+i.title)}});renderAlarms()}
+function testAlarm(){if(!S.user){toast('Masuk dulu, lalu pasang alarm untuk diuji');return}fireAlarms({type:'temu',cat:'Tumbler',title:'Tumbler hijau (uji)',desc:'tumbler'})}
+function renderCards(){renderZones();renderStats();const q=$('q').value.toLowerCase(),t=$('ft').value,s=$('fs').value;
  const l=S.items.filter(i=>i.ok&&(!S.zone||i.loc===S.zone)&&(!t||i.type===t)&&(!s||i.status===s)&&(i.title+i.cat+i.desc).toLowerCase().includes(q));
  $('cards').innerHTML=l.map(i=>cardHTML(i)).join('')||'<p>Tidak ada barang yang cocok. Coba ubah filter atau buat laporan baru.</p>'}
 /* DETAIL, KLAIM, CHAT */
 function showDetail(id){const i=S.items.find(x=>x.id===id);S.cur=i;const v=isVal(i.cat),own=S.user&&S.user.id===i.owner;
  const cl=S.claims.find(c=>c.itemId===id&&S.user&&c.by===S.user.id);
  $('detail').innerHTML=`<h2>${i.title}</h2><div class="im ${v?'blur':''}" style="border-radius:24px;overflow:hidden;height:220px;margin:10px 0"><img class="thumb" src="${i.img||tile(i.cat)}" alt=""></div>
- <p>${stBadge(i)} ${v?'<span class="badge dk">Diamankan di Posko Admin</span>':''}</p><p>${i.desc||'Tanpa deskripsi.'}</p><p class="meta">${i.type==='hilang'?'Hilang':'Ditemukan'} di ${i.loc} pada ${i.date}. ${v?'Bagian ciri spesifik pada foto sengaja diburamkan.':''}</p>
+ <p>${stBadge(i)} ${v?'<span class="badge dk">Diamankan di Posko Admin</span>':''}</p><p>${i.desc||'Tanpa deskripsi.'}</p><p class="meta">${i.type==='hilang'?'Hilang':'Ditemukan'} di ${i.loc} pada ${i.date}. ${v?'Bagian ciri spesifik pada foto sengaja diburamkan.':''}</p>${extra(i)}
  <div class="row">${i.status==='Dikembalikan'?'':(own&&!v?`<button class="btn lime" onclick="markRet(${i.id});closeM('m-detail')">Tandai sudah dikembalikan</button>`:
  cl?`<button class="btn" onclick="openChat(${cl.id})">Buka chat verifikasi</button>`:`<button class="btn" onclick="startClaim()">${v?'Ajukan klaim':'Klaim barang ini'}</button>`)}</div>`;openM('m-detail')}
 function startClaim(){if(!S.user){closeM('m-detail');toast('Masuk dulu untuk mengajukan klaim');openM('m-login');return}
@@ -62,7 +78,15 @@ function openChat(id){S.chat=S.claims.find(c=>c.id===id);const i=S.items.find(x=
 function drawChat(){const adm=isAdmin();$('chatbox').innerHTML=S.chat.chat.map(m=>`<div class="m ${(adm?m.me===0:m.me===1)?'me':''}">${m.t}</div>`).join('');$('chatbox').scrollTop=9e9}
 function sendChat(){const t=$('chatin').value.trim();if(!t)return;const adm=isAdmin();S.chat.chat.push({me:adm?0:1,t});$('chatin').value='';drawChat();
  if(!adm)setTimeout(()=>{S.chat.chat.push({me:0,t:'Terima kasih. Silakan bawa KTM atau kartu identitas saat mengambil di Posko Admin.'});if($('m-chat').classList.contains('on'))drawChat()},900)}
-function markRet(id){const i=S.items.find(x=>x.id===id);i.status='Dikembalikan';toast('Ditandai sudah dikembalikan');renderCards();renderMine()}
+function markRet(id){const i=S.items.find(x=>x.id===id);addLog(i,'Dikembalikan ke pemilik');i.status='Dikembalikan';giveKarma(i);toast('Ditandai sudah dikembalikan');renderCards();renderMine()}
+const days=d=>Math.max(0,Math.round((new Date(today)-new Date(d))/864e5));
+function logOf(i){if(i.log)return i.log;const l=[{t:i.date,e:i.type==='temu'?'Ditemukan dan dilaporkan':'Dilaporkan hilang'}];if(i.ok){if(isVal(i.cat)&&i.type==='temu')l.push({t:i.date,e:'Diserahkan ke Posko Admin'});l.push({t:i.date,e:'Diverifikasi admin dan tampil di katalog'})}else l.push({t:today,e:'Menunggu verifikasi admin'});if(i.status==='Siap diambil')l.push({t:today,e:'Klaim disetujui, tiket ambil terbit'});if(i.status==='Dikembalikan')l.push({t:today,e:'Dikembalikan ke pemilik'});return l}
+function addLog(i,e){i.log=i.log||logOf(i);i.log.push({t:today,e})}
+function giveKarma(i){if(i.type==='temu'&&i.owner!=='admin@unu-jogja.ac.id')S.karma[i.owner]=(S.karma[i.owner]||0)+10}
+function chance(i){return Math.max(5,Math.min(95,70-days(i.date)*5+S.items.filter(x=>x.ok&&x.type==='temu'&&x.cat===i.cat&&x.status!=='Dikembalikan').length*15))}
+function extra(i){let h='';if(i.type==='hilang'&&i.status==='Dicari'&&i.ok){const p=chance(i);h+=`<p><b>Peluang kembali: ${p}%</b></p><div class="meter"><i style="width:${p}%"></i></div><p class="meta">${p<50?'Lapor ke Posko Admin dan lengkapi deskripsi agar auto-match bisa menemukannya.':'Ada barang serupa di katalog. Cek tiap hari.'}</p>`}
+ if(i.type==='temu'&&i.status!=='Dikembalikan')h+=`<p class="meta">Masa simpan di posko: tersisa ${Math.max(0,90-days(i.date))} dari 90 hari.</p>`;
+ return h+'<b>Jejak serah-terima</b><div class="tl">'+logOf(i).map(l=>`<div>${l.e}<br><small>${l.t}</small></div>`).join('')+'</div>'}
 /* LAPOR */
 $('r-cat').innerHTML='<option value="">(Pilih kategori)</option>'+CATS.map(c=>`<option>${c}</option>`).join('');
 $('r-loc').innerHTML='<option value="">(Pilih lokasi)</option>'+LOCS.map(c=>`<option>${c}</option>`).join('');
@@ -88,7 +112,8 @@ function submitReport(){let ok=true;const t=$('r-title').value.trim(),d=$('r-dat
 /* PROFIL */
 function mineBtns(i){const v=isVal(i.cat);if(v)return `<span class="meta">Dikelola admin posko</span>`;
  return `<button class="btn sm" onclick="editItem(${i.id})">Edit</button><button class="btn sm red" onclick="delItem(${i.id})">Hapus</button>${i.status!=='Dikembalikan'&&i.ok?`<button class="btn sm lime" onclick="markRet(${i.id})">Tandai dikembalikan</button>`:''}`}
-function renderMine(){if(!S.user)return;$('pinfo').textContent=`${S.user.id} · Perangkat: ${S.user.dev}`;
+function renderMine(){if(!S.user)return;const k=S.karma[S.user.id]||0;$('pinfo').innerHTML=`${S.user.id} · Perangkat: ${S.user.dev}<br><span class="kp">Karma penemu: ${k} poin · ${k>=30?'Pahlawan Kampus':k>=10?'Detektif':'Pemula'}</span>`;
+ const tk=S.claims.filter(c=>c.by===S.user.id&&c.ticket);$('tix').innerHTML=tk.map(c=>{const i=S.items.find(x=>x.id===c.itemId);return `<div class="tk">${qrSVG('tiket:'+c.ticket,110)}<div><b>${i.title}</b><br>Kode: <span class="sf" style="font-size:36px">${c.ticket}</span><br>${c.used?'Sudah dipakai':'Berlaku 24 jam, sekali pakai'}</div></div>`}).join('')||'<p>Belum ada tiket. Tiket terbit setelah admin menyetujui klaimmu.</p>';
  $('mine').innerHTML=S.items.filter(i=>i.owner===S.user.id).map(i=>cardHTML(i,1)).join('')||'<p>Belum ada laporan. Buat laporan pertamamu dari menu Lapor.</p>'}
 function editItem(id){const i=S.items.find(x=>x.id===id),t=prompt('Ubah judul barang:',i.title);if(t&&t.trim()){i.title=t.trim();renderMine();renderCards();toast('Laporan diperbarui')}}
 function delItem(id){if(confirm('Hapus laporan ini?')){S.items=S.items.filter(x=>x.id!==id);renderMine();renderCards();toast('Laporan dihapus')}}
@@ -107,9 +132,11 @@ function renderAdmin(){const it=S.items,pend=it.filter(i=>!i.ok),cl=S.claims;
  const vl=it.filter(i=>isVal(i.cat));
  $('valtbl').innerHTML=`<table><tr><th>Barang</th><th>Kategori</th><th>Lokasi</th><th>Status</th><th>Aksi</th></tr>${vl.map(i=>`<tr><td>${i.title}</td><td>${i.cat}</td><td>${i.loc}</td><td>${i.status}</td><td><div class="row"><button class="btn sm" onclick="admEdit(${i.id})">Edit</button><button class="btn sm lime" onclick="markRet(${i.id});renderAdmin()">Kembalikan</button><button class="btn sm red" onclick="admDel(${i.id})">Hapus</button></div></td></tr>`).join('')}</table>`;
  $('inbox').innerHTML=cl.length?cl.map(c=>`<button class="btn ghost sm" style="margin:0 8px 8px 0" onclick="openChat(${c.id})">Chat: ${c.by} (${c.chat.length} pesan)</button>`).join(''):'<p>Belum ada chat.</p>'}
-function appr(id,ok){const i=S.items.find(x=>x.id===id);if(ok){i.ok=1;toast('Laporan disetujui dan tampil di katalog')}else{S.items=S.items.filter(x=>x.id!==id);toast('Laporan ditolak, notifikasi terkirim ke pelapor')}renderAdmin();renderCards()}
-function claimAct(id,ok){const c=S.claims.find(x=>x.id===id);c.status=ok?'Disetujui':'Ditolak';c.chat.push({me:0,t:ok?'Klaim disetujui. Ambil barang di Posko Admin dengan identitasmu.':'Klaim ditolak karena bukti belum sesuai.'});
- if(ok)S.items.find(x=>x.id===c.itemId).status='Dikembalikan';toast(ok?'Klaim disetujui, barang dikembalikan':'Klaim ditolak, notifikasi terkirim');renderAdmin();renderCards()}
+function appr(id,ok){const i=S.items.find(x=>x.id===id);if(ok){addLog(i,'Laporan disetujui admin');i.ok=1;toast('Laporan disetujui dan tampil di katalog');fireAlarms(i)}else{S.items=S.items.filter(x=>x.id!==id);toast('Laporan ditolak, notifikasi terkirim ke pelapor')}renderAdmin();renderCards()}
+function claimAct(id,ok){const c=S.claims.find(x=>x.id===id),i=S.items.find(x=>x.id===c.itemId);c.status=ok?'Disetujui':'Ditolak';if(ok){c.ticket=String(hash('tk'+id+c.by)%900000+100000);addLog(i,'Klaim disetujui, tiket ambil terbit');i.status='Siap diambil'}c.chat.push({me:0,t:ok?'Klaim disetujui. Tiket ambil sekali pakai: '+c.ticket+' (berlaku 24 jam). Tunjukkan di Posko Admin.':'Klaim ditolak karena bukti belum sesuai.'});
+ toast(ok?'Klaim disetujui, tiket ambil terbit':'Klaim ditolak, notifikasi terkirim');renderAdmin();renderCards()}
+function verTicket(){const v=$('tkin').value.trim(),c=S.claims.find(x=>x.ticket===v&&!x.used);if(!c){$('tkres').textContent='Tiket tidak valid atau sudah dipakai.';return}
+ c.used=1;const i=S.items.find(x=>x.id===c.itemId);addLog(i,'Tiket diverifikasi, barang diserahkan');i.status='Dikembalikan';giveKarma(i);$('tkres').textContent='';$('tkin').value='';toast('Tiket valid. Barang diserahkan.');renderAdmin();renderCards()}
 function handover(id){const c=S.claims.find(x=>x.id===id),i=S.items.find(x=>x.id===c.itemId);
  printHTML(`<h1 style="font:400 36px Georgia">Bukti Serah Terima Barang</h1><p>LacakU · Posko Admin UNU Yogyakarta</p><hr><p>Barang: <b>${i.title}</b> (${i.cat})<br>Diserahkan kepada: <b>${c.by}</b><br>Tanggal: ${today}</p><br><br><p>Petugas: ____________ &nbsp;&nbsp;&nbsp; Penerima: ____________</p>`)}
 function admEdit(id){const i=S.items.find(x=>x.id===id),t=prompt('Ubah judul:',i.title);if(t&&t.trim()){i.title=t.trim();renderAdmin();renderCards()}}
@@ -130,4 +157,4 @@ function tourNext(){document.querySelectorAll('.hl').forEach(e=>e.classList.remo
  const s=TOUR[ti];const el=s[0]==='.nav-lapor'?[...document.querySelectorAll('[data-v=lapor]')].find(e=>e.offsetParent):document.querySelector(s[0]);el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('hl');
  $('gt').innerHTML=`<b>Langkah ${ti+1} dari ${TOUR.length}.</b><br>${s[1]}`;$('gn').textContent=ti===TOUR.length-1?'Selesai':'Lanjut'}
 function endTour(){document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));$('gb').classList.remove('on')}
-$('gt').textContent='';renderCards();addEventListener('scroll',()=>$('pill').classList.toggle('sm',scrollY>40),{passive:true});
+$('gt').textContent='';renderCards();renderRoute();fillAlarmCats();renderAlarms();addEventListener('scroll',()=>$('pill').classList.toggle('sm',scrollY>40),{passive:true});
