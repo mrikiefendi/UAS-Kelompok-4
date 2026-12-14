@@ -71,14 +71,13 @@ async function loginStep1() {
   const d = devName(),
     code = String((hash(v + d) % 900000) + 100000);
   pend = { v: v.toLowerCase(), d, code };
-  $("dev").textContent = d;
   $("dcode").textContent = code;
   $("l1").style.display = "none";
   $("l2").style.display = "block";
 }
 function loginStep2() {
   if ($("l-code").value !== pend.code) {
-    $("e-c").textContent = "Kode tidak cocok dengan kode perangkat ini.";
+    $("e-c").textContent = "Kode tidak cocok. Periksa kembali kode yang ditampilkan.";
     return;
   }
   S.user = {
