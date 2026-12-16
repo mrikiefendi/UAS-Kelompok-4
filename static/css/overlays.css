@@ -20,7 +20,7 @@
 .modal {
   position: fixed;
   inset: 0;
-  background: #0f3d2eb8;
+  background: #172433c9;
   display: none;
   place-items: center;
   z-index: 60;
@@ -34,6 +34,7 @@
 
 .box {
   background: var(--cream);
+  color: var(--forest);
   border-radius: 32px;
   padding: 28px;
   width: min(560px, 100%);
@@ -73,6 +74,7 @@ label {
   width: 100%;
   border: 2px solid var(--forest);
   background: #fff;
+  color: var(--forest);
   border-radius: 18px;
   padding: 10px 14px;
 }
@@ -125,6 +127,7 @@ label {
 
 .chat {
   background: #fff;
+  color: var(--forest);
   border: 2px solid var(--forest);
   border-radius: 22px;
   padding: 12px;
@@ -152,6 +155,7 @@ table {
   width: 100%;
   border-collapse: collapse;
   background: #fff;
+  color: var(--forest);
   border-radius: 22px;
   overflow: hidden;
 }
@@ -198,21 +202,23 @@ th {
 }
 
 .st:nth-child(1) {
-  background: var(--forest);
-  color: var(--cream);
+  background: #4AA8C8;
+  color: #173B4B;
 }
 
 .st:nth-child(2) {
-  background: var(--sage);
+  background: #B9E5E8;
+  color: #173B4B;
 }
 
 .st:nth-child(3) {
-  background: var(--olive);
-  color: var(--cream);
+  background: #D9EDF1;
+  color: #173B4B;
 }
 
 .st:nth-child(4) {
-  background: var(--cream);
+  background: #E6A84A;
+  color: #4B3515;
 }
 
 .row {
@@ -239,15 +245,16 @@ th {
 .stp {
   border-radius: 28px;
   padding: 20px;
+  border: 2px solid var(--forest);
   background: var(--olive);
-  color: var(--cream);
+  color: var(--ink);
 }
 
 .stp b {
   font:
     400 54px "Instrument Serif",
     serif;
-  color: var(--lime);
+  color: var(--forest);
   display: block;
   line-height: 1;
 }

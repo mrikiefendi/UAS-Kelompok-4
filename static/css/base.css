@@ -1,13 +1,15 @@
 :root {
-  --forest: #0f3d2e;
-  --stripe: #144b39;
-  --cream: #f6f4eb;
-  --grid: #e6e3d6;
-  --sage: #9cc66b;
-  --lime: #b5d982;
-  --olive: #28594b;
-  --ink: #0f3d2e;
-  --red: #b4442f;
+  --forest: #24536B;
+  --stripe: #34738D;
+  --cream: #F5F7F4;
+  --grid: #C9DCE2;
+  --sage: #4AA8C8;
+  --lime: #A9DFE5;
+  --olive: #D9EDF1;
+  --ink: #203744;
+  --red: #FF806B;
+  --purple: #C06BE0;
+  --sun: #FFD166;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -79,8 +81,8 @@ button {
 }
 
 .btn.lime {
-  background: var(--sage);
-  color: var(--forest);
+  background: var(--sun);
+  color: var(--ink);
 }
 
 .btn.ghost {
