@@ -178,6 +178,24 @@
   margin: 20px 0;
 }
 
+.alarm-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(160px, 1fr) auto auto;
+  gap: 10px;
+  margin: 14px 0;
+  align-items: stretch;
+}
+
+.alarm-form .f {
+  min-width: 0;
+  min-height: 48px;
+  color: var(--forest);
+}
+
+.alarm-form .btn {
+  white-space: nowrap;
+}
+
 .bar input,
 .bar select {
   border: 2px solid var(--forest);

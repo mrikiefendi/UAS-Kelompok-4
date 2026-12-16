@@ -1,0 +1,21 @@
+  <div class="sec" id="jejak">
+    <h2>Telusur Jejak: ke mana saja kamu hari ini?</h2>
+    <p>
+      Pilih zona yang kamu lewati secara berurutan. Mas Kipas mencari barang
+      temuan di sepanjang rutemu.
+    </p>
+    <div class="chips" id="chips"></div>
+    <div class="row">
+      <button class="btn" onclick="renderRoute(1)">Telusuri rute</button
+      ><button
+        class="btn ghost"
+        onclick="
+          S.route = [];
+          renderRoute();
+        "
+      >
+        Reset
+      </button>
+    </div>
+    <div id="routeout" style="margin-top: 16px"></div>
+  </div>

@@ -192,7 +192,7 @@ function go(v) {
   if (window.matchMedia("(max-width: 820px)").matches)
     window.scrollTo({ top: 0, behavior: "smooth" });
   else scrollTo(0, 0);
-  const renderers = { home: renderCards, profil: renderMine };
+  const renderers = { home: renderCards, katalog: renderCards, profil: renderMine };
   if (typeof renderAdmin === "function") renderers.admin = renderAdmin;
   renderers[v]?.();
 }

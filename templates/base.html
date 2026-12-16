@@ -22,6 +22,8 @@
       <div class="logo" onclick="go('home')">Lacak<i>U</i></div>
       <div class="links">
         <a data-v="home" class="on" onclick="go('home')">Beranda</a>
+        <a data-v="katalog" onclick="go('katalog')">Katalog</a>
+        <a data-v="jelajah" onclick="go('jelajah')">Jelajah</a>
         <a data-v="lapor" onclick="go('lapor')">Lapor</a>
         <a data-v="profil" onclick="go('profil')">Profil</a>
         <a
@@ -38,6 +40,12 @@
     <div id="tabbar" role="tablist" aria-label="Menu bawah">
       <button data-v="home" class="on" onclick="go('home')">
         <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z" /></svg>Beranda
+      </button>
+      <button data-v="katalog" onclick="go('katalog')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1" /><rect x="13" y="4" width="8" height="7" rx="1" /><rect x="3" y="13" width="8" height="7" rx="1" /><rect x="13" y="13" width="8" height="7" rx="1" /></svg>Katalog
+      </button>
+      <button data-v="jelajah" onclick="go('jelajah')">
+        <svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z" /><path d="M9 3v15m6-12v15" /></svg>Jelajah
       </button>
       <button data-v="lapor" onclick="go('lapor')">
         <svg viewBox="0 0 24 24">
@@ -64,28 +72,6 @@
     </div>
     {% block content %}{% endblock %}
     <div id="toast" role="status" aria-live="polite"></div>
-    <div id="guide">
-      <div id="gb">
-        <div id="gt"></div>
-        <div class="row">
-          <button class="btn ghost sm" onclick="endTour()">Tutup</button
-          ><button class="btn lime sm" id="gn" onclick="tourNext()">
-            Lanjut
-          </button>
-        </div>
-      </div>
-      <button id="gm" onclick="startTour()" aria-label="Pandu saya">
-        <svg viewBox="0 0 200 200">
-          <circle cx="100" cy="110" r="70" fill="#0F3D2E" />
-          <circle cx="70" cy="100" r="26" fill="#F6F4EB" />
-          <circle cx="130" cy="100" r="26" fill="#F6F4EB" />
-          <circle cx="72" cy="102" r="11" fill="#0F3D2E" />
-          <circle cx="128" cy="102" r="11" fill="#0F3D2E" />
-          <path d="M92 120l8 14 8-14z" fill="#9CC66B" />
-          <path d="M40 70q60-56 120 0z" fill="#28594B" />
-        </svg>
-      </button>
-    </div>
     <div id="printarea"></div>
     <script src="{{ url_for('static', filename='js/locations.js') }}"></script>
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
@@ -98,7 +84,6 @@
       <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
     {% endif %}
     <script src="{{ url_for('static', filename='js/mascot.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/tour.js') }}"></script>
     <script src="{{ url_for('static', filename='js/init.js') }}"></script>
     <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
   </body>

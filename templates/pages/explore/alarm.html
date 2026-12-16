@@ -1,0 +1,24 @@
+  <div class="sec dark" style="background-image: none" id="alarm">
+    <h2>Alarm Barang</h2>
+    <p style="max-width: 60ch">
+      Pasang kata kunci barang yang kamu cari. Begitu laporan temuan yang cocok
+      disetujui admin, kamu langsung diberi tahu.
+    </p>
+    <div class="alarm-form">
+      <input
+        class="f"
+        id="al-k"
+        placeholder="Contoh: tumbler, payung, KTM"
+        aria-label="Kata kunci barang"
+      /><select
+        class="f"
+        id="al-c"
+        aria-label="Kategori barang"
+      >
+        <option value="">Semua kategori (opsional)</option>
+      </select>
+      <button class="btn lime" type="button" onclick="addAlarm()">Pasang alarm</button>
+      <button class="btn ghost" type="button" onclick="testAlarm()">Uji alarm</button>
+    </div>
+    <div id="al-list"></div>
+  </div>

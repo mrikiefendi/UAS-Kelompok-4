@@ -1,4 +1,3 @@
-$("gt").textContent = "";
 renderCards();
 renderRoute();
 fillAlarmCats();

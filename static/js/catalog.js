@@ -76,7 +76,7 @@ function toggleRoute(l) {
 }
 function fillAlarmCats() {
   $("al-c").innerHTML =
-    '<option value="">Semua kategori</option>' +
+    '<option value="">Semua kategori (opsional)</option>' +
     CATS.map((c) => `<option>${c}</option>`).join("");
 }
 function addAlarm() {

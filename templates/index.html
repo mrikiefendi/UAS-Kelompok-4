@@ -2,6 +2,8 @@
 
 {% block content %}
   {% include "pages/home.html" %}
+  {% include "pages/catalog_page.html" %}
+  {% include "pages/explore_page.html" %}
   {% include "pages/report_form.html" %}
   {% include "pages/profile_page.html" %}
   {% if session.get("admin_authenticated") %}

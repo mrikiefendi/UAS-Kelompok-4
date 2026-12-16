@@ -1,0 +1,28 @@
+<!-- KATALOG -->
+<section class="view" id="v-katalog">
+  <div class="sec" id="katalog">
+    <h2>Katalog barang kampus</h2>
+    <div class="zones" id="zones"></div>
+    <div class="bar">
+      <input
+        id="q"
+        placeholder="Cari tumbler, jaket, dompet..."
+        oninput="renderCards()"
+        aria-label="Cari barang"
+      />
+      <select id="ft" onchange="renderCards()" aria-label="Filter tipe">
+        <option value="">Semua tipe</option>
+        <option value="hilang">Kehilangan</option>
+        <option value="temu">Penemuan</option>
+      </select>
+      <select id="fs" onchange="renderCards()" aria-label="Filter status">
+        <option value="">Semua status</option>
+        <option>Dicari</option>
+        <option>Ditemukan</option>
+        <option>Siap diambil</option>
+        <option>Dikembalikan</option>
+      </select>
+    </div>
+    <div class="grid" id="cards"></div>
+  </div>
+</section>
