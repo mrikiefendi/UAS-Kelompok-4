@@ -43,19 +43,21 @@ function showMemberLogin() {
 }
 async function loginStep1() {
   const v = $("l-id").value.trim();
-  const ok =
-    /^[\w.+-]+@unu-jogja\.ac\.id$/i.test(v) || /^(\+62|08)\d{8,12}$/.test(v);
-  $("e-l").textContent = ok
-    ? ""
-    : "Gunakan email @unu-jogja.ac.id atau nomor HP (08... / +62...).";
-  if (!ok) return;
+  $("e-l").textContent = "";
+  if (!v) {
+    $("e-l").textContent = "Masukkan email kampus atau nomor HP.";
+    return;
+  }
 
+  // Check whether this is the configured admin account before applying the
+  // member-only email/phone format rules.
   try {
     const response = await fetch("/api/auth/account-type", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email: v }),
     });
+    if (!response.ok) throw new Error("Gagal memeriksa akun.");
     const account = await response.json();
     if (account.admin) {
       $("admin-email").value = v;
@@ -68,6 +70,14 @@ async function loginStep1() {
     return;
   }
 
+  const ok =
+    /^[\w.+-]+@unu-jogja\.ac\.id$/i.test(v) || /^(\+62|08)\d{8,12}$/.test(v);
+  if (!ok) {
+    $("e-l").textContent =
+      "Gunakan email @unu-jogja.ac.id atau nomor HP (08... / +62...).";
+    return;
+  }
+
   const d = devName(),
     code = String((hash(v + d) % 900000) + 100000);
   pend = { v: v.toLowerCase(), d, code };
@@ -76,7 +86,7 @@ async function loginStep1() {
   $("l2").style.display = "block";
 }
 function loginStep2() {
-  if ($("l-code").value !== pend.code) {
+  if (!pend || $("l-code").value !== pend.code) {
     $("e-c").textContent = "Kode tidak cocok. Periksa kembali kode yang ditampilkan.";
     return;
   }

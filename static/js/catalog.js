@@ -21,12 +21,15 @@ function cardHTML(i, mine) {
  <div class="meta">${i.cat} · ${i.loc} · ${i.date}</div><div class="row" style="margin-top:auto">${mine ? mineBtns(i) : `<button class="btn sm" onclick="showDetail(${i.id})">Lihat detail</button>`}</div></div></article>`;
 }
 function renderStats() {
+  const stats = $("hstats");
+  if (!stats) return;
+
   const l = S.items.filter((i) => i.ok),
     r = l.filter((i) => i.status === "Dikembalikan").length,
     z = {};
   l.forEach((i) => (z[i.loc] = (z[i.loc] || 0) + 1));
   const top = Object.entries(z).sort((a, b) => b[1] - a[1])[0];
-  $("hstats").innerHTML = [
+  stats.innerHTML = [
     [l.length, "Laporan tercatat"],
     [r, "Barang kembali"],
     [
