@@ -7,7 +7,7 @@ function renderMine() {
   if (!S.user) return;
   const k = S.karma[S.user.id] || 0;
   $("pinfo").innerHTML =
-    `${S.user.id} · Perangkat: ${S.user.dev}<br><span class="kp">Karma penemu: ${k} poin · ${k >= 30 ? "Pahlawan Kampus" : k >= 10 ? "Detektif" : "Pemula"}</span>`;
+    `${S.user.id}<br><span class="kp">Karma penemu: ${k} poin · ${k >= 30 ? "Pahlawan Kampus" : k >= 10 ? "Detektif" : "Pemula"}</span>`;
   const tk = S.claims.filter((c) => c.by === S.user.id && c.ticket);
   $("tix").innerHTML =
     tk
